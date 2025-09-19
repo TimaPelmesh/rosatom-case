@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>РОСАТОМ - ИИ Агент Техподдержки</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/dashboard.css">
+    <link rel="stylesheet" href="styles/chat.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Страница авторизации -->
+    <div id="loginPage" class="login-page">
+        <div class="login-container">
+            <div class="login-header">
+                <div class="logo">
+                    <i class="fas fa-atom"></i>
+                    <h1>РОСАТОМ</h1>
+                </div>
+                <h2>ИИ Агент Техподдержки</h2>
+                <p>Интеллектуальная система обработки обращений</p>
+            </div>
+            
+            <form class="login-form" id="loginForm">
+                <div class="form-group">
+                    <label for="username">Логин</label>
+                    <input type="text" id="username" name="username" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Пароль</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                
+                <button type="submit" class="login-btn">
+                    <i class="fas fa-sign-in-alt"></i>
+                    Войти в систему
+                </button>
+            </form>
+            
+            <div class="login-footer">
+                <p>Прототип агентной системы для обработки обращений</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Основное приложение -->
+    <div id="app" class="app hidden">
+        <!-- Боковая панель -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-atom"></i>
+                    <span>РОСАТОМ</span>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-page="dashboard">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Дашборд</span>
+                </a>
+                <a href="#" class="nav-item" data-page="tickets">
+                    <i class="fas fa-ticket-alt"></i>
+                    <span>Тикеты</span>
+                    <span class="badge">12</span>
+                </a>
+                <a href="#" class="nav-item" data-page="chat">
+                    <i class="fas fa-robot"></i>
+                    <span>ИИ Агент</span>
+                </a>
+                <a href="#" class="nav-item" data-page="knowledge">
+                    <i class="fas fa-database"></i>
+                    <span>База знаний</span>
+                </a>
+                <a href="#" class="nav-item" data-page="analytics">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Аналитика</span>
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="user-details">
+                        <span class="user-name">Администратор</span>
+                        <span class="user-role">Оператор</span>
+                    </div>
+                </div>
+                <button class="logout-btn" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Основной контент -->
+        <main class="main-content">
+            <!-- Дашборд -->
+            <div id="dashboard" class="page active">
+                <header class="page-header">
+                    <h1>Дашборд</h1>
+                    <div class="header-actions">
+                        <button class="btn btn-primary">
+                            <i class="fas fa-plus"></i>
+                            Новый тикет
+                        </button>
+                    </div>
+                </header>
+
+                <div class="dashboard-grid">
+                    <!-- Статистика -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-ticket-alt"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>24</h3>
+                                <p>Новых тикетов</p>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>2.3ч</h3>
+                                <p>Среднее время</p>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>94%</h3>
+                                <p>Успешность ИИ</p>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>156</h3>
+                                <p>Активных пользователей</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Графики -->
+                    <div class="charts-grid">
+                        <div class="chart-card">
+                            <h3>Обращения по категориям</h3>
+                            <div class="chart-placeholder">
+                                <canvas id="categoryChart"></canvas>
+                            </div>
+                        </div>
+                        
+                        <div class="chart-card">
+                            <h3>Время ответа ИИ</h3>
+                            <div class="chart-placeholder">
+                                <canvas id="responseTimeChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Последние тикеты -->
+                    <div class="recent-tickets">
+                        <h3>Последние обращения</h3>
+                        <div class="tickets-list">
+                            <div class="ticket-item">
+                                <div class="ticket-priority high"></div>
+                                <div class="ticket-content">
+                                    <h4>Проблема с доступом к системе</h4>
+                                    <p>Пользователь не может войти в личный кабинет</p>
+                                    <span class="ticket-time">2 минуты назад</span>
+                                </div>
+                                <div class="ticket-status">
+                                    <span class="status-badge processing">Обрабатывается ИИ</span>
+                                </div>
+                            </div>
+                            
+                            <div class="ticket-item">
+                                <div class="ticket-priority medium"></div>
+                                <div class="ticket-content">
+                                    <h4>Вопрос по документации</h4>
+                                    <p>Нужна помощь с заполнением формы</p>
+                                    <span class="ticket-time">15 минут назад</span>
+                                </div>
+                                <div class="ticket-status">
+                                    <span class="status-badge resolved">Решено ИИ</span>
+                                </div>
+                            </div>
+                            
+                            <div class="ticket-item">
+                                <div class="ticket-priority low"></div>
+                                <div class="ticket-content">
+                                    <h4>Запрос информации</h4>
+                                    <p>Интересуюсь новыми возможностями системы</p>
+                                    <span class="ticket-time">1 час назад</span>
+                                </div>
+                                <div class="ticket-status">
+                                    <span class="status-badge resolved">Решено ИИ</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Страница тикетов -->
+            <div id="tickets" class="page">
+                <header class="page-header">
+                    <h1>Управление тикетами</h1>
+                    <div class="header-actions">
+                        <button class="btn btn-primary">
+                            <i class="fas fa-plus"></i>
+                            Создать тикет
+                        </button>
+                    </div>
+                </header>
+                
+                <div class="tickets-page">
+                    <div class="filters">
+                        <select class="filter-select">
+                            <option>Все статусы</option>
+                            <option>Новые</option>
+                            <option>В обработке</option>
+                            <option>Решены</option>
+                        </select>
+                        <select class="filter-select">
+                            <option>Все приоритеты</option>
+                            <option>Высокий</option>
+                            <option>Средний</option>
+                            <option>Низкий</option>
+                        </select>
+                    </div>
+                    
+                    <div class="tickets-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Тема</th>
+                                    <th>Категория</th>
+                                    <th>Приоритет</th>
+                                    <th>Статус</th>
+                                    <th>Время</th>
+                                    <th>Действия</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>#001</td>
+                                    <td>Проблема с доступом</td>
+                                    <td>Техническая</td>
+                                    <td><span class="priority-badge high">Высокий</span></td>
+                                    <td><span class="status-badge processing">Обрабатывается</span></td>
+                                    <td>2 мин</td>
+                                    <td>
+                                        <button class="btn btn-sm">Открыть</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>#002</td>
+                                    <td>Вопрос по документации</td>
+                                    <td>Информационная</td>
+                                    <td><span class="priority-badge medium">Средний</span></td>
+                                    <td><span class="status-badge resolved">Решено</span></td>
+                                    <td>15 мин</td>
+                                    <td>
+                                        <button class="btn btn-sm">Открыть</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Чат с ИИ -->
+            <div id="chat" class="page">
+                <header class="page-header">
+                    <h1>ИИ Агент Техподдержки</h1>
+                    <div class="ai-status">
+                        <div class="status-indicator online"></div>
+                        <span>ИИ Агент онлайн</span>
+                    </div>
+                </header>
+                
+                <div class="chat-container">
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="message ai-message">
+                            <div class="message-avatar">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <div class="message-content">
+                                <p>Привет! Я ИИ-агент техподдержки РОСАТОМ. Чем могу помочь?</p>
+                                <span class="message-time">Сейчас</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="chat-input">
+                        <div class="input-group">
+                            <input type="text" id="messageInput" placeholder="Введите ваш вопрос...">
+                            <button id="sendMessage" class="btn btn-primary">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                        <div class="quick-actions">
+                            <button class="quick-btn" data-message="Проблема с доступом">Проблема с доступом</button>
+                            <button class="quick-btn" data-message="Вопрос по документации">Документация</button>
+                            <button class="quick-btn" data-message="Техническая поддержка">Техподдержка</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- База знаний -->
+            <div id="knowledge" class="page">
+                <header class="page-header">
+                    <h1>База знаний</h1>
+                    <div class="header-actions">
+                        <button class="btn btn-primary">
+                            <i class="fas fa-plus"></i>
+                            Добавить статью
+                        </button>
+                    </div>
+                </header>
+                
+                <div class="knowledge-base">
+                    <div class="search-section">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" placeholder="Поиск в базе знаний...">
+                        </div>
+                    </div>
+                    
+                    <div class="categories">
+                        <div class="category-card">
+                            <div class="category-icon">
+                                <i class="fas fa-cog"></i>
+                            </div>
+                            <h3>Техническая поддержка</h3>
+                            <p>15 статей</p>
+                        </div>
+                        
+                        <div class="category-card">
+                            <div class="category-icon">
+                                <i class="fas fa-file-alt"></i>
+                            </div>
+                            <h3>Документация</h3>
+                            <p>8 статей</p>
+                        </div>
+                        
+                        <div class="category-card">
+                            <div class="category-icon">
+                                <i class="fas fa-question-circle"></i>
+                            </div>
+                            <h3>Частые вопросы</h3>
+                            <p>12 статей</p>
+                        </div>
+                        
+                        <div class="category-card">
+                            <div class="category-icon">
+                                <i class="fas fa-tools"></i>
+                            </div>
+                            <h3>Инструкции</h3>
+                            <p>6 статей</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Аналитика -->
+            <div id="analytics" class="page">
+                <header class="page-header">
+                    <h1>Аналитика</h1>
+                    <div class="header-actions">
+                        <select class="filter-select">
+                            <option>За последние 7 дней</option>
+                            <option>За последний месяц</option>
+                            <option>За последний год</option>
+                        </select>
+                    </div>
+                </header>
+                
+                <div class="analytics-grid">
+                    <div class="analytics-card">
+                        <h3>Эффективность ИИ</h3>
+                        <div class="metric">
+                            <span class="metric-value">94%</span>
+                            <span class="metric-label">Успешных решений</span>
+                        </div>
+                    </div>
+                    
+                    <div class="analytics-card">
+                        <h3>Время ответа</h3>
+                        <div class="metric">
+                            <span class="metric-value">2.3с</span>
+                            <span class="metric-label">Среднее время</span>
+                        </div>
+                    </div>
+                    
+                    <div class="analytics-card">
+                        <h3>Нагрузка на операторов</h3>
+                        <div class="metric">
+                            <span class="metric-value">-67%</span>
+                            <span class="metric-label">Снижение</span>
+                        </div>
+                    </div>
+                    
+                    <div class="analytics-card">
+                        <h3>Удовлетворенность</h3>
+                        <div class="metric">
+                            <span class="metric-value">4.8/5</span>
+                            <span class="metric-label">Рейтинг</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
